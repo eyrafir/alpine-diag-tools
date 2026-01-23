@@ -17,8 +17,6 @@ RUN apk add --no-cache \
     mtr \
     knock
 
-#COPY entrypoint.sh /entrypoint.sh
-#RUN chmod +x /entrypoint.sh
 
 RUN mkdir -p /var/run/sshd && \
     ssh-keygen -A && \
@@ -26,9 +24,9 @@ RUN mkdir -p /var/run/sshd && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
     sed -i 's/#AllowTcpForwarding yes/AllowTcpForwarding yes/' /etc/ssh/sshd_config && \
     sed -i 's/AllowTcpForwarding no/AllowTcpForwarding yes/' /etc/ssh/sshd_config && \
-    #echo "AllowTcpForwarding yes" >> /etc/ssh/sshd_config && \
-    #echo "GatewayPorts yes" >> /etc/ssh/sshd_config && \
-    #echo "PermitTTY yes" >> /etc/ssh/sshd_config && \
+    mkdir -p /root && \
+    echo 'alias ch="nmap -PN -p 21,22,23,53,80,90,443,666,1080,8000,8006,8080,8291,9000,9090 "' >> /root/.bashrc && \
+    echo 'alias p="ping -s 1000 -i .2 "' >> /root/.bashrc && \
     echo "root:root" | chpasswd
 
 EXPOSE 22
