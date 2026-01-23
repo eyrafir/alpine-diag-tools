@@ -13,7 +13,9 @@ RUN apk add --no-cache \
     traceroute \
     expect \
     openssh-server \
-    openssh-client
+    openssh-client \
+    wget \
+    curl
 
 # Минимальная настройка для SSH (чтобы он вообще мог запуститься)
 RUN ssh-keygen -A && \
