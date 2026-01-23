@@ -5,8 +5,10 @@ on:
   push:
     branches:
       - master
+
 env:
-  APP: amneziawg-go
+  APP: alpine-diag-tools
+  IMAGE_NAME: eyrafir/alpine-diag-tools
 
 jobs:
   deploy:
@@ -17,9 +19,7 @@ jobs:
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
-      with:
-        ref: master
-        
+
     - name: Set up QEMU
       uses: docker/setup-qemu-action@v3
 
@@ -38,9 +38,13 @@ jobs:
     - name: Build & Publish Docker Image
       uses: docker/build-push-action@v6
       with:
+        context: .
         push: true
-        #platforms: linux/amd64,linux/arm64/v8
-        platforms: linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64/v8
+        # Исправлены теги платформ для лучшей совместимости
+        platforms: linux/amd64,linux/arm/v6,linux/arm/v7,linux/arm64
         tags: |
-          eyrafir/alpine-diag-tools:${{ env.RELEASE }}
-          eyrafir/alpine-diag-tools:latest
+          ${{ env.IMAGE_NAME }}:${{ env.RELEASE }}
+          ${{ env.IMAGE_NAME }}:latest
+        # Добавлена очистка кэша для ускорения последующих сборок
+        cache-from: type=gha
+        cache-to: type=gha,mode=max
