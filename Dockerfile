@@ -15,7 +15,9 @@ RUN apk add --no-cache \
     openssh-server \
     openssh-client \
     wget \
-    curl
+    curl \
+    mtr \
+    knock
 
 # Минимальная настройка для SSH (чтобы он вообще мог запуститься)
 RUN ssh-keygen -A && \
