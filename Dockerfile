@@ -16,10 +16,11 @@ RUN apk add --no-cache \
     curl \
     mtr \
     knock
-COPY entrypoint.sh /entrypoint.sh
 
-RUN chmod +x /entrypoint.sh && \
-    mkdir -p /var/run/sshd && \
+#COPY entrypoint.sh /entrypoint.sh
+#RUN chmod +x /entrypoint.sh
+
+RUN mkdir -p /var/run/sshd && \
     ssh-keygen -A && \
     echo "PermitRootLogin yes" >> /etc/ssh/sshd_config && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
@@ -32,4 +33,6 @@ RUN chmod +x /entrypoint.sh && \
 
 EXPOSE 22
 
-ENTRYPOINT ["/entrypoint.sh"]
+#ENTRYPOINT ["/entrypoint.sh"]
+
+CMD ["/usr/sbin/sshd", "-D"]
