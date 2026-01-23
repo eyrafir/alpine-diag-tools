@@ -23,9 +23,11 @@ RUN chmod +x /entrypoint.sh && \
     ssh-keygen -A && \
     echo "PermitRootLogin yes" >> /etc/ssh/sshd_config && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
-    echo "AllowTcpForwarding yes" >> /etc/ssh/sshd_config && \
-    echo "GatewayPorts yes" >> /etc/ssh/sshd_config && \
-    echo "PermitTTY yes" >> /etc/ssh/sshd_config && \
+    sed -i 's/#AllowTcpForwarding yes/AllowTcpForwarding yes/' /etc/ssh/sshd_config && \
+    sed -i 's/AllowTcpForwarding no/AllowTcpForwarding yes/' /etc/ssh/sshd_config && \
+    #echo "AllowTcpForwarding yes" >> /etc/ssh/sshd_config && \
+    #echo "GatewayPorts yes" >> /etc/ssh/sshd_config && \
+    #echo "PermitTTY yes" >> /etc/ssh/sshd_config && \
     echo "root:root" | chpasswd
 
 EXPOSE 22
