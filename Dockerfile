@@ -27,7 +27,9 @@ RUN mkdir -p /var/run/sshd && \
     mkdir -p /root && \
     echo 'alias ch="nmap -PN -p 21,22,23,53,80,90,443,666,1080,8000,8006,8080,8291,9000,9090 "' >> /root/.bashrc && \
     echo 'alias p="ping -s 1000 -i .2 "' >> /root/.bashrc && \
-    echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' >> /root/.bash_profile && \
+#    echo '[[ -f ~/.bashrc ]] && . ~/.bashrc' >> /root/.bash_profile
+    echo 'if [ -f ~/.bashrc ]; then . ~/.bashrc; fi' >> /root/.bash_profile && \
+    echo 'if [ -f ~/.bashrc ]; then . ~/.bashrc; fi' >> /root/.profile && \
     echo "root:root" | chpasswd
 
 EXPOSE 22
