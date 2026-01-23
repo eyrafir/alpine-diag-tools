@@ -17,7 +17,15 @@ RUN apk add --no-cache \
     mtr \
     knock
 COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+
+RUN chmod +x /entrypoint.sh && \
+    mkdir -p /var/run/sshd && \
+    ssh-keygen -A && \
+    echo "AllowTcpForwarding yes" >> /etc/ssh/sshd_config && \
+    echo "GatewayPorts yes" >> /etc/ssh/sshd_config && \
+    echo "PermitRootLogin yes" >> /etc/ssh/sshd_config && \
+    echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config && \
+    echo "root:root" | chpasswd
 
 EXPOSE 22
 
